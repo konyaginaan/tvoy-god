@@ -77,6 +77,12 @@ figure:nth-child(odd) .card{rotate:-1.2deg}figure:nth-child(even) .card{rotate:1
 @media(prefers-reduced-motion:reduce){.fly>i{animation:none}}
 #again{text-shadow:0 1px 8px #000}
 .ghost{background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:400}
+/* невысокий экран (Safari с панелями): билет компактнее, рисунок выше, чтобы пара была видна */
+@media(max-height:800px) and (max-aspect-ratio:3/4){
+#final{background:linear-gradient(#070f38 17dvh,#070f3800 34dvh,#0000 78%,#f3dfc2 93%),#070f38 url(art/final.jpg) 50% min(12dvh,calc(100dvh - 246px - 112vw - var(--b)))/100vw auto no-repeat;gap:3px;padding-top:calc(10px + var(--t))}
+#final h2{font-size:22px}#final>p{font-size:15px;line-height:1.25}#final>#fs{font-size:21px}
+.top,.when,.stub{padding:11px 22px}.top h2{font-size:23px!important}.top p{padding-top:3px;line-height:1.3}.when,.stub{height:86px;gap:5px}.when b{font-size:30px}.top svg{bottom:12px}
+#final .ghost{padding-block:8px;min-height:0}}
 </style></head><body>
 <canvas id="c" aria-label="Игровое поле"></canvas>
 <div id="hud" hidden><div id="count"><svg id="dial" viewBox="-16 -16 32 32" aria-hidden="true"></svg><span id="num"></span></div>
