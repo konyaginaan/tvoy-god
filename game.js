@@ -206,6 +206,7 @@ $("play").onclick = () => {
 };
 document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 $("tt").textContent = Y.title; $("ts").textContent = Y.subtitle || ""; $("play").textContent = Y.button || "Начать"; hud(); warm(cur);
-Promise.all([want(cur), ...Object.values(A)].map(i => i.decode().catch(() => 0)).concat(document.fonts ? document.fonts.load('40px "Yeseva One"', "Январь").catch(() => 0) : 0)).then(() => { $("play").disabled = false; });
+const loaded = i => i.complete ? 0 : new Promise(r => { i.addEventListener("load", r); i.addEventListener("error", r); });
+Promise.race([new Promise(r => setTimeout(r, 6000)), Promise.all([want(cur), ...Object.values(A)].map(loaded).concat(document.fonts ? document.fonts.load('40px "Yeseva One"', "Январь").catch(() => 0) : 0))]).then(() => { $("play").disabled = false; });
 requestAnimationFrame(frame);
 }
