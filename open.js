@@ -1,6 +1,7 @@
 (async () => {
   const say = t => { document.getElementById("tt").textContent = "Твой год"; document.getElementById("ts").textContent = t; };
   let k = location.hash.slice(1); try { if (k) localStorage.setItem("god-key", k); else k = localStorage.getItem("god-key") || ""; } catch (e) {}
+  addEventListener("hashchange", () => location.reload());
   if (!k) return say("Открой ссылку целиком, вместе с хвостиком после #");
   say("Открываю…"); let key; const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
   const get = async n => { const r = await fetch("d/" + n); if (!r.ok) throw Error("net"); const b = new Uint8Array(await r.arrayBuffer()); return crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(0, 12) }, key, b.subarray(12)); };
